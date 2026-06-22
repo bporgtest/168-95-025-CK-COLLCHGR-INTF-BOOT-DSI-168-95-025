@@ -1,0 +1,130 @@
+CCI_BOOT.TXT
+
+This file records recent changes to the CCI BOOT Loader program
+This loader runs on the Accuray Collimator Changer Interface board: 168-96-064.
+
+Updated:  8/14/2006
+
+
+Notes on Future Versions
+------------------------
+
+Version 1.00 - 8/04/2006
+------------------------
+CCI_BOOT_Loader, 1.00 - 8/14/06 (14:51:49 Aug 14 2006)
+Boot Cksum: AA53h  OK
+File:  CCB_V100.HEX
+
+New Version from Hub Boot Loader V1.03 (7/13/2006)
+1)  Renamed Pendant_Mode to IOP_Mode
+2)  Added AT Flash routines from pdu boot loader
+    Nows skips checksum if no app is detected.
+3)  Added keystroke ECHO's 
+4)  Added progress '.'s for checksum setting
+5)  Added Hi/Lo range display to HEXLOAD, example:
+    Addr Range:008000-031DE1h cnt:171451
+6)  Incorporated several updates from PDU_Boot
+     ZDS V4.9.1
+	 
+
+Version 1.03 - 7/13/2005
+------------------------
+HUB_BOOT_Loader, 1.03 - 7/15/05 (12:38:26 Jul 15 2005)
+Boot Cksum: 7E41h  OK
+File:  HBB_V103.HEX
+
+1)  Pendant Mode uses ROTSW=5
+
+Pendant Comm mode now uses ROTSW=5 instead of ROTSW=8.  This
+allows ROTSW=8 to be used for Default IP config (standard for
+all types devices).
+
+2)  Skip RAM test on retry from APP
+
+When returning to the bootloader from the application, the
+RAM test is skipped.
+
+3)  INFO Page Menu
+
+Commands were added to support limited INFO page operations,
+including:
+   1: Edit
+   2: Erase
+   3: Checksum
+   4: Zero Fill
+
+
+
+Version 1.02 - 5/27/2005
+------------------------
+HUB_BOOT_Loader, 1.02 - 5/30/05 (11:29:44 May 30 2005)
+Boot Cksum: 9C28h  OK
+File:  HBB_V102.HEX			
+
+1)  Don't Autorun if ROTSW=8
+Now won't autorun when pendant comm mode selected with ROTSW=8 at reset.
+
+
+2)  Added RAM test
+A RAM test for the external RAM device was added.   Test must pass for
+autorun to occur.  Default segment:  C0.0000-C1.FFFF
+Also added 'R' command to test from keyboard.
+
+
+3)  Fix Lockup Bug
+A bug was fixed in dly() which occasionally caused a lockup in wait_tx() routine. 
+Sometimes seen from Erase or Go commmands.
+
+
+Version 1.01 - 5/03/2005
+------------------------
+HUB_BOOT_Loader, 1.01 - 5/03/05 (14:49:19 May  3 2005)
+Boot Cksum: 6C3Ch
+
+1)  Show ROTSW changes
+
+Any changes in the ROTSW will be displayed.   This makes it 
+a little easier to set desired mode.
+
+2)  Show ...progress on Erase
+
+The Erase command now prints a '.' every 16 blocks to 
+show progress.
+
+3)  Slowed LED Flash
+
+The LED modes are now a little more pronounced:
+   CKSUM Bad:  ON 10msec/OFF 240msec   1/4 second total
+   CKSUM OK:   ON 10msec/OFF 990msec   1 second total
+
+The ON time is now shorter.
+ 
+
+4)  Added Pendant Comm Proxy Mode
+
+A new mode supports communications with the Pendand unit.   
+This supports configuration, debug and downloading new pendant code.
+
+Enter this mode:
+   a)  ROTSW = 8 at startup or anytime in the BOOTROM
+   b)  'P' command
+
+Exit this mode:
+   a)  ROTSW != 8
+   b)  ^X on keyboard
+   c)  HW Reset (ROTSW != 8)
+
+
+
+
+Version 1.00 - 4/15/2005
+------------------------
+HUB_BOOT_Loader, 1.00 - 4/15/05 (16:16:52 Apr 15 2005)
+Boot Cksum: CF32h  OK
+
+Load File:  HHB_V100.HEX
+
+Orignal Version.
+
+
+//
